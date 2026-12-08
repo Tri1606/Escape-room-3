@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Using a Modal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- inside the body you have your normal layout -->
+    <div class="row black center-content">
+      <img
+        src="images/fnaf_logo.jpg"
+        class="button-effect"
+        id="house"
+        onclick="showModal2()"
+      />
+    </div>
+    <div class="row blood center-content">
+      <img
+        src="images/house.webp"
+        class="button-effect"
+        id="house"
+        onclick="showModal()"
+      />
+    </div>
+
+    <!-- at the bottom of your body (not inside any <div> you have your second modal layout -->
+    <!-- this modal is 'fixed' in position so it doesn't affect elements in your DOM -->
+    <!-- the <span> element shows the "X" button to close the modal -->
+    <!-- build your layout inside of the "modal-body" and treat it like a second <body> of your page -->
+
+    <div class="modal center-content" id="myModal" style="display: none">
+      <span class="close" onclick="hideModal()">&times;</span>
+      <div class="modal-body">
+        <div class="row">
+          <div class="box blood center-content">
+            <img
+              src="images/Sit.png"
+              class="contain-image"
+              class="no-cursor"
+            />
+          </div>
+          <div class="box black center-content">
+            <img
+              src="images/dance.gif"
+              class="contain-image"
+              class="no-cursor"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="box black center-content">
+            <img
+              src="images/freddy.gif"
+              class="contain-image"
+              class="no-cursor"
+            />
+          </div>
+          <div class="box blood center-content">
+            <img
+              src="images/Laughing.png"
+              class="contain-image"
+              class="no-cursor"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal center-content" id="myModal2" style="display: none">
+      <span class="close" onclick="hideModal2()">&times;</span>
+      <div class="modal-body">
+        <div class="row2">
+          <div class="box blood center-content">
+            <img
+              src="images/Cat.png"
+              class="contain-image"
+              class="no-cursor"
+            />
+          </div>
+          <div class="box black center-content">
+            <img
+              src="images/Cat3.png"
+              class="contain-image"
+              class="no-cursor"
+            />
+          </div>
+    </div>
+  </body>
+
+  <audio
+    src="sounds/cant_wait_to_meet_you.wav"
+    type="audio/mp3"
+    id="screamingsound"
+  ></audio>
+  <audio src="sounds/intro.wav" type="audio/mp3" id="screamingsound2"></audio>
+  <script src="script.js"></script>
+</html>
