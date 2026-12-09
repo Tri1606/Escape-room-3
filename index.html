@@ -2,98 +2,190 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Using a Modal</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Resident Evil Escape Room</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
-  <body>
-    <!-- inside the body you have your normal layout -->
-    <div class="row black center-content">
-      <img
-        src="images/fnaf_logo.jpg"
-        class="button-effect"
-        id="house"
-        onclick="showModal2()"
-      />
-    </div>
-    <div class="row blood center-content">
-      <img
-        src="images/house.webp"
-        class="button-effect"
-        id="house"
-        onclick="showModal()"
-      />
+  <body class="intro-active">
+    <div id="introScreen">
+      <div class="intro-dialogue" onclick="startEscapeRoom()">
+        <p id="introText"></p>
+      </div>
     </div>
 
-    <!-- at the bottom of your body (not inside any <div> you have your second modal layout -->
-    <!-- this modal is 'fixed' in position so it doesn't affect elements in your DOM -->
-    <!-- the <span> element shows the "X" button to close the modal -->
-    <!-- build your layout inside of the "modal-body" and treat it like a second <body> of your page -->
+    <div class="column-left">
+      <div class="box1 center-content"></div>
 
-    <div class="modal center-content" id="myModal" style="display: none">
+      <div class="box2 center-content">
+        <img
+          src="Images/Cd (2).png"
+          class="contain-image"
+          onclick="showModal3()"
+          alt="CD"
+        />
+      </div>
+    </div>
+
+    <div class="column-mid center-content">
+      <div class="donald-wrap">
+        <img src="Images/Donald.png" class="contain-image2" alt="Donald" />
+      </div>
+    </div>
+
+    <div class="column-right">
+      <div class="box1 center-content">
+        <img
+          src="Images/Tips.png"
+          class="contain-image3"
+          onclick="showModal()"
+          alt="Tips"
+        />
+      </div>
+
+      <div class="box1 center-content">
+        <img
+          src="Images/Point.png"
+          class="contain-image3"
+          onclick="handleArrowClick()"
+          alt="Arrow"
+        />
+      </div>
+
+      <div class="box1 center-content">
+        <img
+          src="Images/Scroll.png"
+          class="contain-image3"
+          onclick="showModal2()"
+          alt="Scroll"
+        />
+      </div>
+    </div>
+
+    <div class="modal center-content" id="myModal">
       <span class="close" onclick="hideModal()">&times;</span>
-      <div class="modal-body">
+
+      <div class="modal-body blue center-content">
+        <h1 class="bruin-title">
+          Where the bear stands proud, and blue and gold shine bright. A place
+          known for knowledge, tradition, and victory. What school am I?
+        </h1>
+
         <div class="row">
-          <div class="box blood center-content">
-            <img
-              src="images/Sit.png"
-              class="contain-image"
-              class="no-cursor"
-            />
-          </div>
-          <div class="box black center-content">
-            <img
-              src="images/dance.gif"
-              class="contain-image"
-              class="no-cursor"
-            />
-          </div>
-        </div>
-        <div class="row">
-          <div class="box black center-content">
-            <img
-              src="images/freddy.gif"
-              class="contain-image"
-              class="no-cursor"
-            />
-          </div>
-          <div class="box blood center-content">
-            <img
-              src="images/Laughing.png"
-              class="contain-image"
-              class="no-cursor"
-            />
-          </div>
+          <div class="box red center-content"></div>
+          <div class="box gold center-content"></div>
         </div>
       </div>
     </div>
 
-    <div class="modal center-content" id="myModal2" style="display: none">
+    <div class="modal center-content" id="myModal2">
       <span class="close" onclick="hideModal2()">&times;</span>
-      <div class="modal-body">
-        <div class="row2">
-          <div class="box blood center-content">
-            <img
-              src="images/Cat.png"
-              class="contain-image"
-              class="no-cursor"
-            />
-          </div>
-          <div class="box black center-content">
-            <img
-              src="images/Cat3.png"
-              class="contain-image"
-              class="no-cursor"
-            />
-          </div>
-    </div>
-  </body>
 
-  <audio
-    src="sounds/cant_wait_to_meet_you.wav"
-    type="audio/mp3"
-    id="screamingsound"
-  ></audio>
-  <audio src="sounds/intro.wav" type="audio/mp3" id="screamingsound2"></audio>
-  <script src="script.js"></script>
+      <div class="scroll-container">
+        <div class="scroll-roller"></div>
+
+        <div class="scroll-paper">
+          <img src="Images/Cipher.jpg" class="cipher-picture" alt="Cipher" />
+        </div>
+
+        <div class="scroll-roller"></div>
+      </div>
+    </div>
+
+    <div class="modal center-content" id="myModal3">
+      <div class="cd-terminal">
+        <span class="close" onclick="hideModal3()">&times;</span>
+
+        <p class="cd-instruction">
+          ENTER THE NUMBER from the scroll TO SOLVE THE PUZZLE
+        </p>
+
+        <div class="decoder-grid">
+          <input
+            type="number"
+            class="number-input"
+            min="1"
+            max="26"
+            step="1"
+            oninput="decodeNumber(this, 0)"
+          />
+
+          <input
+            type="number"
+            class="number-input"
+            min="1"
+            max="26"
+            step="1"
+            oninput="decodeNumber(this, 1)"
+          />
+
+          <input
+            type="number"
+            class="number-input"
+            min="1"
+            max="26"
+            step="1"
+            oninput="decodeNumber(this, 2)"
+          />
+
+          <input
+            type="number"
+            class="number-input"
+            min="1"
+            max="26"
+            step="1"
+            oninput="decodeNumber(this, 3)"
+          />
+        </div>
+
+        <p id="cdCongratulations">CONGRATULATIONS!!</p>
+      </div>
+    </div>
+
+    <div id="donaldWarning">
+      <img
+        src="Images/Maddp.png"
+        class="donald-jumpscare"
+        alt="Donald warning"
+      />
+
+      <div class="horror-dialogue" onclick="advanceWarning()">
+        <p class="dialogue-name">Donny P</p>
+        <p id="dialogueText"></p>
+      </div>
+    </div>
+
+    <div id="blackScreen"></div>
+
+    <div id="caughtScreen">
+      <img src="Images/Caught.png" alt="Caught screen" id="caughtImage" />
+      <div id="caughtText">You got caught</div>
+    </div>
+
+    <audio id="typingSound" src="Sounds/Clicking.wav" preload="auto"></audio>
+    <audio id="paperSound" src="Sounds/Flipping.wav" preload="auto"></audio>
+    <audio id="scrollSound" src="Sounds/Flipping2.wav" preload="auto"></audio>
+    <audio id="gruntingSound" src="Sounds/Grunting.wav" preload="auto"></audio>
+    <audio
+      id="jumpscareSound"
+      src="Sounds/Jumpscare2.wav"
+      preload="auto"
+    ></audio>
+    <audio
+      id="backgroundMusic"
+      src="Sounds/Song1.mp3"
+      preload="auto"
+      loop
+    ></audio>
+
+    <script src="script.js"></script>
+    <script src="timer.js"></script>
+  </body>
 </html>

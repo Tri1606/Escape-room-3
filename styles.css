@@ -1,0 +1,782 @@
+/* Background of the page */
+
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  background-image: url("Images/Background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Columns */
+
+.column-left,
+.column-right {
+  height: 100%;
+  width: 37.5%;
+  display: block;
+}
+
+.column-mid {
+  height: 100%;
+  width: 25%;
+  display: flex;
+}
+
+body.intro-active .column-left,
+body.intro-active .column-right {
+  visibility: hidden;
+}
+
+/* Boxes */
+
+.box1 {
+  height: calc(100% / 3);
+  width: 100%;
+  display: block;
+}
+
+.box2 {
+  height: calc(100% / 3 * 2);
+  width: 100%;
+  display: block;
+}
+
+.row {
+  display: flex;
+  height: 50%;
+  width: 100%;
+}
+
+.box {
+  height: 100%;
+  width: 100%;
+}
+
+/* Image sizes */
+
+.contain-image {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.contain-image2 {
+  max-height: 400%;
+  max-width: 400%;
+}
+
+.contain-image3 {
+  max-height: 70%;
+  max-width: 70%;
+}
+
+/* Centering items */
+
+.center-content {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+/* Donald and his shadow */
+
+.donald-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.donald-wrap::after {
+  content: "";
+  position: absolute;
+  width: 45%;
+  height: 18px;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  filter: blur(12px);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.donald-wrap img {
+  position: relative;
+  z-index: 1;
+}
+
+/* Image hover effects */
+
+.contain-image,
+.contain-image3 {
+  filter: none;
+  opacity: 1;
+  transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.contain-image:hover,
+.contain-image3:hover {
+  filter: drop-shadow(0 0 8px red) drop-shadow(0 0 15px red);
+  transform: scale(1.1);
+  z-index: 5;
+  position: relative;
+}
+
+.contain-image:active,
+.contain-image3:active {
+  transform: scale(1.05);
+  filter: none;
+  transition: transform 0.08s ease;
+}
+
+/* Hide CD, Tips, and Scroll until arrow is clicked */
+
+body:not(.objects-unlocked) .column-left .box2 .contain-image,
+body:not(.objects-unlocked) .column-right .box1:first-child .contain-image3,
+body:not(.objects-unlocked) .column-right .box1:last-child .contain-image3 {
+  visibility: hidden;
+}
+
+/* Show objects after clicking the arrow */
+
+body.objects-unlocked .column-left .box2 .contain-image,
+body.objects-unlocked .column-right .box1:first-child .contain-image3,
+body.objects-unlocked .column-right .box1:last-child .contain-image3 {
+  visibility: visible;
+}
+
+/* Text colors */
+
+.turqoise-text {
+  color: #40e0d0;
+}
+
+.blue-text {
+  color: #0000ff;
+}
+
+.black-text {
+  color: #000000;
+}
+
+.red-text {
+  color: red;
+}
+
+.pink-text {
+  color: #f4cccc;
+}
+
+.white-text {
+  color: #f8f8ff;
+}
+
+.yellow-text {
+  color: #ffea00;
+}
+
+/* Background colors */
+
+.light-green {
+  background-color: #6bf0a8;
+}
+
+.purple {
+  background-color: #8a2be2;
+}
+
+.gold {
+  background-color: #b8860b;
+}
+
+.red {
+  background-color: #8b0000;
+}
+
+.pink {
+  background-color: #f4cccc;
+}
+
+.light-grey {
+  background-color: #dcdcdc;
+}
+
+.dark-grey {
+  background-color: #696969;
+}
+
+.orange {
+  background-color: #eb7d10;
+}
+
+.yellow {
+  background-color: #ffd966;
+}
+
+.black {
+  background-color: #000000;
+}
+
+.white {
+  background-color: #f5f5f5;
+}
+
+.dark-red {
+  background-color: #ff0000;
+}
+
+.gray {
+  background-color: #808080;
+}
+
+.brown {
+  background-color: #8b4513;
+}
+
+.turqoise {
+  background-color: #40e0d0;
+}
+
+/* Modal background */
+
+.modal {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: none;
+}
+
+/* Tips modal design */
+
+.modal-body {
+  background-color: #b5a071;
+  padding: 30px;
+  width: 70%;
+  min-height: 50%;
+  position: relative;
+  border: 2px solid #b5a071;
+  box-shadow: 0 0 15px #b5a071, 0 0 30px #b5a071;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  cursor: pointer;
+  color: #d2bd85;
+  z-index: 20;
+}
+
+.close:hover {
+  color: #ffd100;
+}
+
+/* Go Bruin title */
+
+.bruin-title {
+  width: 100%;
+  text-align: center;
+  margin: 10px 0 30px;
+  font-family: "Pacifico", cursive;
+  font-size: 65px;
+  color: #ffd100;
+  -webkit-text-stroke: 2px #2774ae;
+  text-shadow: 0 0 5px white, 0 0 10px #2774ae, 0 0 20px #2774ae,
+    0 0 35px #2774ae;
+  animation: glow 2s infinite alternate;
+}
+
+/* Title glow animation */
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px white, 0 0 10px #2774ae, 0 0 20px #2774ae;
+  }
+
+  to {
+    text-shadow: 0 0 10px blue, 0 0 20px #2774ae, 0 0 35px #2774ae,
+      0 0 50px #ffd100;
+  }
+}
+
+/* Scroll design */
+
+.scroll-container {
+  width: 75%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.8));
+}
+
+.scroll-roller {
+  width: 108%;
+  height: 35px;
+  background: linear-gradient(
+    to bottom,
+    #302014,
+    #79502c,
+    #a77b48,
+    #59371e,
+    #24150c
+  );
+  border: 2px solid #3b2415;
+  border-radius: 15px;
+  box-shadow: inset 0 4px 5px rgba(255, 255, 255, 0.15),
+    inset 0 -5px 5px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.scroll-paper {
+  width: 100%;
+  min-height: 350px;
+  background: linear-gradient(
+    90deg,
+    #9c8050,
+    #d1b77f,
+    #e0c994,
+    #c4a875,
+    #927344
+  );
+  border-left: 5px solid #765832;
+  border-right: 5px solid #765832;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Cipher picture inside the scroll */
+
+.cipher-picture {
+  max-width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+  transition: none;
+  cursor: default;
+}
+
+.cipher-picture:hover,
+.cipher-picture:active {
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* CD decoder design */
+
+.cd-terminal {
+  position: relative;
+  width: 450px;
+  max-width: 90%;
+  padding: 55px 35px;
+  box-sizing: border-box;
+  background: #000000;
+  border: 1px solid #292929;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.cd-terminal .close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  color: #777777;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.cd-terminal .close:hover {
+  color: #ffffff;
+}
+
+/* CD instructions */
+
+.cd-instruction {
+  color: #a30000;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.5;
+  letter-spacing: 3px;
+  margin: 0 0 25px;
+  text-shadow: 0 0 4px #8b0000, 0 0 10px rgba(180, 0, 0, 0.6);
+  animation: horrorFlicker 3s infinite;
+}
+
+/* Flickering text effect */
+
+@keyframes horrorFlicker {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+
+  20%,
+  24%,
+  55% {
+    opacity: 0.35;
+  }
+}
+
+/* Number boxes */
+
+.decoder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.number-input {
+  width: 100%;
+  height: 65px;
+  box-sizing: border-box;
+  background: #111111;
+  border: 1px solid #444444;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+  font-size: 24px;
+  text-align: center;
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.number-input::-webkit-inner-spin-button,
+.number-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number-input:focus {
+  border-color: #8b0000;
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.5);
+}
+
+/* Message after solving the code */
+
+#cdCongratulations {
+  display: none;
+  color: #72ff8b;
+  font-family: "Courier New", monospace;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2px;
+  margin: 30px 0 0;
+  text-shadow: 0 0 5px #37ff60, 0 0 12px rgba(55, 255, 96, 0.7);
+  animation: congratulationsGlow 1s infinite alternate;
+}
+
+/* Congratulations glow effect */
+
+@keyframes congratulationsGlow {
+  from {
+    opacity: 0.7;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Donald warning screen */
+
+#donaldWarning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.96);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Donald image */
+
+.donald-jumpscare {
+  position: absolute;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 15px rgba(130, 0, 0, 0.7)) brightness(0.8);
+}
+
+/* Dialogue box */
+
+.horror-dialogue {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  max-width: 750px;
+  min-height: 145px;
+  padding: 20px 25px;
+  box-sizing: border-box;
+  background: #000000;
+  border: 1px solid #500000;
+  box-shadow: 0 0 12px rgba(150, 0, 0, 0.5);
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.25s ease;
+}
+
+.horror-dialogue:hover {
+  transform: translateX(-50%) scale(1.04);
+}
+
+.horror-dialogue:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+/* Dialogue text */
+
+.dialogue-name {
+  color: #999999;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin: 0 0 15px;
+}
+
+#dialogueText {
+  color: #d32121;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1.5;
+  min-height: 55px;
+  text-shadow: none;
+}
+
+/* Opening intro screen */
+
+#introScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+/* Intro dialogue box */
+
+.intro-dialogue {
+  position: absolute;
+  width: 75%;
+  max-width: 750px;
+  padding: 20px 30px;
+  background: #000000;
+  border: none;
+  box-shadow: none;
+  box-sizing: border-box;
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.intro-dialogue:hover {
+  transform: translateX(-50%) scale(1.04);
+}
+
+.intro-dialogue:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+/* Intro text */
+
+#introText {
+  color: #eeeeee;
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.6;
+  min-height: 65px;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* Countdown timer */
+
+#timer {
+  background: #8b0000;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  font-weight: normal;
+  padding: 12px 25px;
+  text-align: center;
+}
+
+/* Black screen after solving the puzzle */
+
+#blackScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 3000;
+}
+
+/* Screen when the time runs out */
+
+#caughtScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 4000;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Image on the caught screen */
+
+#caughtImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* Image fade-in animation */
+
+#caughtScreen.show-image #caughtImage {
+  animation: slowImage 3s ease-out forwards;
+}
+
+@keyframes slowImage {
+  from {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Caught message */
+
+#caughtText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 60px;
+  font-weight: normal;
+  opacity: 0;
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+#caughtScreen.show-text #caughtText {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Adjustments for smaller screens */
+
+@media (max-width: 600px) {
+  .cd-terminal {
+    padding: 55px 20px;
+  }
+
+  .cd-instruction {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .decoder-grid {
+    gap: 6px;
+  }
+
+  .number-input {
+    height: 55px;
+    font-size: 20px;
+  }
+
+  .donald-jumpscare {
+    height: 80%;
+  }
+
+  .donald-wrap::after {
+    width: 55%;
+    bottom: 4%;
+  }
+
+  .horror-dialogue {
+    width: 90%;
+    bottom: 3%;
+  }
+
+  #dialogueText {
+    font-size: 16px;
+  }
+
+  .intro-dialogue {
+    width: 90%;
+    padding: 15px 20px;
+    bottom: 2%;
+  }
+
+  #introText {
+    font-size: 17px;
+  }
+
+  #timer {
+    font-size: 24px;
+    padding: 10px 20px;
+  }
+
+  #caughtText {
+    font-size: 35px;
+  }
+}
