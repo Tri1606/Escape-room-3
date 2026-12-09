@@ -162,7 +162,7 @@ function checkCDAnswer() {
     document.getElementById("cdCongratulations").style.display = "block";
 
     setTimeout(function () {
-      SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://83kyvt.csb.app/")) // replace with desmond link
+      SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://desmondsparks-cmd.github.io/escapeRoom/")) // replace with desmond link
     }, 1000);
   } else {
     puzzleSolved = false;
