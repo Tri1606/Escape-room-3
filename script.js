@@ -3,7 +3,6 @@ var paperSound = document.getElementById("paperSound");
 var scrollSound = document.getElementById("scrollSound");
 var gruntingSound = document.getElementById("gruntingSound");
 var jumpscareSound = document.getElementById("jumpscareSound");
-var backgroundMusic = document.getElementById("backgroundMusic");
 
 var gameStarted = false;
 
@@ -54,14 +53,6 @@ function startEscapeRoom() {
   clearInterval(introTyping);
   stopSound(typingSound);
 
-  backgroundMusic.volume = 0.35;
-  backgroundMusic.loop = true;
-  backgroundMusic.currentTime = 0;
-
-  backgroundMusic.play().catch(function () {
-    console.log("Background music could not play.");
-  });
-
   document.getElementById("introScreen").style.display = "none";
   document.body.classList.remove("intro-active");
 }
@@ -73,7 +64,6 @@ window.addEventListener("load", function () {
 
 // CAUGHT SCREEN
 function showCaughtScreen() {
-  stopSound(backgroundMusic);
 
   var screen = document.getElementById("caughtScreen");
 
@@ -201,7 +191,6 @@ function handleArrowClick() {
   playSound(gruntingSound);
 
   if (puzzleSolved) {
-    stopSound(backgroundMusic);
 
     document.getElementById("blackScreen").style.display = "block";
 
