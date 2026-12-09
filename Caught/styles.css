@@ -1,0 +1,124 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: black;
+  font-family: Arial, sans-serif;
+}
+
+#caughtScreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#caughtImage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: imageFade 5s ease forwards;
+}
+
+#caughtContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+#caughtText {
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 60px;
+  font-weight: normal;
+  text-align: center;
+  opacity: 0;
+  animation: textFade 2s ease forwards;
+  animation-delay: 5s;
+}
+
+#tryAgainButton {
+  padding: 12px 28px;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: black;
+  background-color: white;
+  border: 1px solid white;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  animation: buttonFade 1.5s ease forwards;
+  animation-delay: 7s;
+}
+
+#tryAgainButton:hover {
+  background-color: #dddddd;
+}
+
+#blackScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  z-index: 10;
+}
+
+@keyframes imageFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes textFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes buttonFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  #caughtText {
+    font-size: 38px;
+  }
+
+  #tryAgainButton {
+    font-size: 16px;
+  }
+}

@@ -162,9 +162,7 @@ function checkCDAnswer() {
     document.getElementById("cdCongratulations").style.display = "block";
 
     setTimeout(function () {
-      window.location.href = window.SmartPassTimer.withTime(
-        "https://83kyvt.csb.app/"
-      );
+      SmartPassMusic.navigate(window.SmartPassTimer.withTime("https://83kyvt.csb.app/")) // replace with desmond link
     }, 1000);
   } else {
     puzzleSolved = false;
